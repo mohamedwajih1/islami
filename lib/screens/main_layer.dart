@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:islami/theme/appcolors.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:islami/common/appconsts.dart';
-import 'package:islami/common/common_decorations.dart';
+import 'package:islami/widgets/navbar_icon.dart';
+import 'package:islami/screens/tabs/quraan_tab.dart';
 
 class MainLayer extends StatefulWidget {
-  const MainLayer({super.key});
+  const MainLayer({super.key}); 
 
   @override
   State<MainLayer> createState() => _MainLayerState();
@@ -13,7 +12,7 @@ class MainLayer extends StatefulWidget {
 
 class _MainLayerState extends State<MainLayer> {
   List<Widget> taps = [
-    Container(color: const Color.fromARGB(255, 255, 255, 255)),
+    QuraanTab(),
     Container(color: const Color.fromARGB(255, 65, 255, 7)),
     Container(color: const Color.fromARGB(255, 7, 205, 255)),
     Container(color: const Color.fromARGB(255, 255, 7, 127)),
@@ -23,87 +22,56 @@ class _MainLayerState extends State<MainLayer> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
+      backgroundColor: Colors.transparent,
       body: taps[currantTap],
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
         currentIndex: currantTap,
-        onTap: (value) {
+        onTap: (index) {
           setState(() {
-            currantTap = value;
+            currantTap = index;
           });
-          print('==>$value');
+          print('==>$index');
         },
         items: [
           BottomNavigationBarItem(
-            icon: Container(
-              padding: EdgeInsets.symmetric(horizontal: 20, vertical: 6),
-              decoration: currantTap == 0
-                  ? CommonDecorations.sharedNavIconDecor
-                  : null,
-
-              child: SvgPicture.asset(
-                AppConsts.quraanIc,
-                color: currantTap == 0 ? AppColors.white : null,
-              ),
+            icon: NavbarIcon(
+              icPath: AppConsts.quraanIc,
+              isSelected: currantTap == 0,
             ),
             label: "quraan",
           ),
           BottomNavigationBarItem(
-            icon: Container(
-              padding: EdgeInsets.symmetric(horizontal: 20, vertical: 6),
-              decoration: currantTap == 1
-                  ? CommonDecorations.sharedNavIconDecor
-                  : null,
-
-              child: SvgPicture.asset(
-                AppConsts.HadithIc,
-                color: currantTap == 1 ? AppColors.white : null,
-              ),
+            icon: NavbarIcon(
+              icPath: AppConsts.HadithIc,
+              isSelected: currantTap == 1,
             ),
             label: "Hadith",
           ),
           BottomNavigationBarItem(
-            icon: Container(
-              padding: EdgeInsets.symmetric(horizontal: 20, vertical: 6),
-              decoration: currantTap == 2
-                  ? CommonDecorations.sharedNavIconDecor
-                  : null,
-
-              child: SvgPicture.asset(
-                AppConsts.sebhaIc,
-                color: currantTap == 2 ? AppColors.white : null,
-              ),
+            icon: NavbarIcon(
+              icPath: AppConsts.tasbeehIc,
+              isSelected: currantTap == 2,
             ),
-            label: "sebha",
+
+            label: "Tasbeeh",
           ),
           BottomNavigationBarItem(
-            icon: Container(
-              padding: EdgeInsets.symmetric(horizontal: 20, vertical: 6),
-              decoration: currantTap == 3
-                  ? CommonDecorations.sharedNavIconDecor
-                  : null,
-
-              child: SvgPicture.asset(
-                AppConsts.radioIc,
-                color: currantTap == 3 ? AppColors.white : null,
-              ),
+            icon: NavbarIcon(
+              icPath: AppConsts.radioIc,
+              isSelected: currantTap == 3,
             ),
+
             label: "Radio",
           ),
           BottomNavigationBarItem(
-            icon: Container(
-              padding: EdgeInsets.symmetric(horizontal: 20, vertical: 6),
-              decoration: BoxDecoration(
-                color: currantTap == 4 ? Color(0x60202020) : null,
-                borderRadius: BorderRadius.circular(66),
-              ),
-
-              child: SvgPicture.asset(
-                AppConsts.timeIc,
-                color: currantTap == 4 ? AppColors.white : null,
-              ),
+            icon: NavbarIcon(
+              icPath: AppConsts.timeIc,
+              isSelected: currantTap == 4,
             ),
-            label: "Time",
+
+            label: "Times",
           ),
         ],
       ),

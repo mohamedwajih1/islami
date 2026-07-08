@@ -1,21 +1,36 @@
 import 'package:flutter/material.dart';
 import 'package:islami/theme/app_theme.dart';
+import 'package:islami/common/appconsts.dart';
 import 'package:islami/screens/main_layer.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:islami/screens/onboarding/onbording_screen.dart';
 
-void main() {
-  runApp(const MyApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  bool isFirstScreen=await _checkFirstScreen();
+  runApp( MyApp(isFirstScreen: isFirstScreen,));
 }
-
+Future <bool> _checkFirstScreen() async {
+SharedPreferences preferences= await SharedPreferences.getInstance();
+return preferences.getBool(AppConsts.checkOnBoarding)?? true;
+}
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  final bool isFirstScreen;
+  const MyApp({super.key, required this.isFirstScreen});
 
   //! This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(debugShowCheckedModeBanner: false,
-      title: 'Flutter Demo',
+    return MaterialApp(
+      title: 'islami',
+      initialRoute:isFirstScreen== true ? '/OnbordingScreen':'/mainlayer',
+      routes: {
+        '/mainlayer': (context) => MainLayer(),
+        '/OnbordingScreen': (context) => OnbordingScreen(),
+      },
+
+      debugShowCheckedModeBanner: false,
       theme: AppTheme.appTheme,
-      home: const MainLayer(),
     );
   }
 }

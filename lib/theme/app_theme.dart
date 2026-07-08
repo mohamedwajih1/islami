@@ -10,7 +10,7 @@ class AppTheme {
       showSelectedLabels: true,
       backgroundColor: AppColors.gold,
       unselectedIconTheme: IconThemeData(color: AppColors.black),
-    
+  selectedLabelStyle: TextStyle(fontWeight:.bold,fontSize: 14,),
       selectedIconTheme: IconThemeData(color: AppColors.white, size: 21),
     ),
     scaffoldBackgroundColor: AppColors.black,
