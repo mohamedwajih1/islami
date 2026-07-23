@@ -4,11 +4,12 @@ import 'package:islami/theme/appcolors.dart';
 import 'package:islami/common/appconsts.dart';
 
 class CustomTextFiledWidget extends StatelessWidget {
-  const CustomTextFiledWidget({super.key});
-
+   CustomTextFiledWidget({super.key,required this .controller});
+  TextEditingController controller;
   @override
   Widget build(BuildContext context) {
     return TextField(
+      controller:  controller,
       cursorColor: AppColors.gold,
 
       style: TextStyle(

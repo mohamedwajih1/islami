@@ -1,5 +1,6 @@
 class AppConsts {
   static const String checkOnBoarding = 'isFirstTime?';
+  static const String mostRecentKey = 'mostRecentKey';
   static const String fontFamily = 'jenna';
   static const String quraanIc = 'assets/svgs/quraan.svg';
   static const String timeIc = 'assets/svgs/ic_time.svg';
@@ -17,6 +18,12 @@ class AppConsts {
   static const String commonHeader = 'assets/images/common_header.png';
   static const String recentViewImage = 'assets/images/img_most_recent.png';
   static const String suraIcon = 'assets/svgs/sura.svg';
+
+  static const String hadithBackgroundDecoration =
+      'assets/images/hadith_card_bg_illustrations.png';
+
+  static const String suraDetailsBackgroundDecoration =
+      'assets/images/sura_details_background_decoration.png';
 }
 
 class OnbordingTexts {

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:islami/theme/appcolors.dart';
 import 'package:islami/common/appconsts.dart';
+import 'package:islami/widgets/main_tabs_header.dart';
 import 'package:islami/common/common_decorations.dart';
-import 'package:islami/widgets/tabs_islami_header.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class OnbordingScreen extends StatefulWidget {
@@ -29,7 +29,7 @@ class _OnbordingScreenState extends State<OnbordingScreen> {
               child: SizedBox(
                 height: MediaQuery.of(context).size.height * .25,
 
-                child: TabsIslamiHeader(),
+                child: MainTabsHeader(),
               ),
             ),
             Expanded(
@@ -75,14 +75,14 @@ class _OnbordingScreenState extends State<OnbordingScreen> {
                         : SizedBox(),
 
                     TextButton(
-                      onPressed: () async{
+                      onPressed: () async {
                         if (isActive != OnbordingTab.tabs.length - 1) {
                           controller.nextPage(
                             duration: Duration(milliseconds: 300),
                             curve: Curves.easeIn,
                           );
                         } else {
-                        await  _onBordingCheck();
+                          await _onBordingCheck();
                           Navigator.pushReplacementNamed(context, '/mainlayer');
                         }
                       },
@@ -108,6 +108,10 @@ class _OnbordingScreenState extends State<OnbordingScreen> {
     SharedPreferences preferences = await SharedPreferences.getInstance();
     preferences.setBool(AppConsts.checkOnBoarding, false);
   }
+}
+
+Future<void> pref() async {
+  SharedPreferences preferences = await SharedPreferences.getInstance();
 }
 
 class customAnimatedContainer extends StatelessWidget {

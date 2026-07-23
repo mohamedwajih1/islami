@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:islami/theme/appcolors.dart';
 import 'package:islami/common/appconsts.dart';
+import 'package:islami/models/suras_model.dart';
 
 class MostRecentView extends StatelessWidget {
-  const MostRecentView({super.key});
+  MostRecentView({super.key, required this.recentlyList});
+  List<SurasModel> recentlyList;
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +27,7 @@ class MostRecentView extends StatelessWidget {
           SizedBox(
             height: 150,
             child: ListView.builder(
-              itemCount: 10,
+              itemCount: recentlyList.length,
 
               scrollDirection: Axis.horizontal,
               itemBuilder: (context, index) => SizedBox(
@@ -35,32 +37,32 @@ class MostRecentView extends StatelessWidget {
                   child: Row(
                     children: [
                       Padding(
-                        padding: const EdgeInsets.only(left: 17,top: 12),
+                        padding: const EdgeInsets.only(left: 17, top: 12),
                         child: Column(
                           spacing: 8,
-                          crossAxisAlignment: CrossAxisAlignment.start  ,
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              ' Al-Anbiya',
+                              recentlyList[index].suraEnglishName,
                               style: TextStyle(
                                 color: AppColors.black,
                                 fontSize: 24,
                                 fontWeight: FontWeight.bold,
-                               ),
+                              ),
                             ),
-                              Text(
-                              ' الانبياء',
+                            Text(
+                              recentlyList[index].suraArabicName,
                               style: TextStyle(
                                 color: AppColors.black,
                                 fontSize: 24,
                                 fontWeight: FontWeight.bold,
 
-                              fontFamily: AppConsts.fontFamily
+                                fontFamily: AppConsts.fontFamily,
                               ),
                             ),
-                            
+
                             Text(
-                              ' 112 Verses',
+                              recentlyList[index].ayatNumber,
                               style: TextStyle(
                                 color: AppColors.black,
                                 fontSize: 14,
@@ -76,7 +78,8 @@ class MostRecentView extends StatelessWidget {
                       Expanded(
                         child: Image.asset(
                           AppConsts.recentViewImage,
-                          fit: BoxFit.cover,
+                          fit: BoxFit.fill,
+                          width: 100,
                         ),
                       ),
                     ],

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:islami/common/appconsts.dart';
 
-class TabsIslamiHeader extends StatelessWidget {
-  const TabsIslamiHeader({super.key});
+class MainTabsHeader extends StatelessWidget {
+  const MainTabsHeader({super.key});
 
   @override
   Widget build(BuildContext context) {

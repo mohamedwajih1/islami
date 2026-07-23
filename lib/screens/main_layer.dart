@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:islami/common/appconsts.dart';
 import 'package:islami/widgets/navbar_icon.dart';
+import 'package:islami/screens/tabs/hadithTab.dart';
 import 'package:islami/screens/tabs/quraan_tab.dart';
 
 class MainLayer extends StatefulWidget {
-  const MainLayer({super.key}); 
+  const MainLayer({super.key});
 
   @override
   State<MainLayer> createState() => _MainLayerState();
@@ -13,7 +14,7 @@ class MainLayer extends StatefulWidget {
 class _MainLayerState extends State<MainLayer> {
   List<Widget> taps = [
     QuraanTab(),
-    Container(color: const Color.fromARGB(255, 65, 255, 7)),
+    Hadithtab(),
     Container(color: const Color.fromARGB(255, 7, 205, 255)),
     Container(color: const Color.fromARGB(255, 255, 7, 127)),
     Container(color: const Color.fromARGB(255, 255, 61, 7)),
@@ -32,7 +33,7 @@ class _MainLayerState extends State<MainLayer> {
           setState(() {
             currantTap = index;
           });
-          print('==>$index');
+          // print('==>$index');
         },
         items: [
           BottomNavigationBarItem(
