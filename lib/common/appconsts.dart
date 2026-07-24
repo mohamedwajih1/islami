@@ -1,5 +1,6 @@
 class AppConsts {
   static const String checkOnBoarding = 'isFirstTime?';
+  static const String sebhaaAnime = 'assets/animations/sebhaa.lottie?';
   static const String mostRecentKey = 'mostRecentKey';
   static const String fontFamily = 'jenna';
   static const String quraanIc = 'assets/svgs/quraan.svg';

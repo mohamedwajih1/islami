@@ -3,6 +3,7 @@ import 'package:islami/theme/app_theme.dart';
 import 'package:islami/common/appconsts.dart';
 import 'package:islami/models/suras_model.dart';
 import 'package:islami/screens/main_layer.dart';
+import 'package:islami/screens/tabs/quraan_tab.dart';
 import 'package:islami/screens/tabs/sura_details_page.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:islami/screens/onboarding/onbording_screen.dart';
@@ -30,6 +31,7 @@ class MyApp extends StatelessWidget {
       title: 'islami',
       initialRoute:isFirstScreen? '/OnbordingScreen':'/mainlayer',
       routes: {
+
         '/mainlayer': (context) => MainLayer(),
         '/OnbordingScreen': (context) => OnbordingScreen(),
         '/SuraDetailsPage': (ctx) => SuraDetailsPage(suraShowDT: ModalRoute.of(ctx)!.settings.arguments as SurasModel,),

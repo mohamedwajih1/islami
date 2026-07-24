@@ -16,6 +16,7 @@ class SurasListView extends StatefulWidget {
 
 class _SurasListViewState extends State<SurasListView> {
   // SurasModel surasModel;
+@override
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +25,6 @@ class _SurasListViewState extends State<SurasListView> {
       if (SurasModel.suraList[i].suraArabicName.contains(widget.searshText) ||
           SurasModel.suraList[i].suraEnglishName.contains(widget.searshText)) {
         surass.add(SurasModel.suraList[i]);
-        setState(() {});
       }
     }
 
@@ -54,6 +54,7 @@ class _SurasListViewState extends State<SurasListView> {
             SurasModel currantSura = surass[index];
             return ListTile(
               onTap: () async {
+                
                 cashMostRecent(surass[index].index);
                 Navigator.of(
                   context,
@@ -96,7 +97,8 @@ class _SurasListViewState extends State<SurasListView> {
                 ),
               ),
               subtitle: Text(
-                '${SurasModel.suraList[index].ayatNumber} Verses',
+                  '${surass[index].ayatNumber} Verses',
+
                 style: TextStyle(
                   color: Colors.white,
                   fontFamily: AppConsts.fontFamily,
@@ -118,7 +120,7 @@ class _SurasListViewState extends State<SurasListView> {
       data.remove(index.toString());
     }
     data.insert(0, index.toString());
-    if (data.length >= 10) {
+    if (data.length >10) {
       data.removeLast();
     }
 

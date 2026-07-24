@@ -9,7 +9,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class QuraanTab extends StatefulWidget {
   const QuraanTab({super.key});
-
   @override
   State<QuraanTab> createState() => _QuraanTabState();
 }
@@ -19,6 +18,7 @@ class _QuraanTabState extends State<QuraanTab> {
   List<SurasModel> mostRecentList = [];
   @override
   void initState() {
+    loadMostRecent();
     controller.addListener(() {
       // if (controller.text.length >= 3) {
       //   setState(() {});
@@ -30,7 +30,6 @@ class _QuraanTabState extends State<QuraanTab> {
 
   @override
   Widget build(BuildContext context) {
-    loadMostRecent();
     return Mainlayersshareddesign(
       backgroundImagePath: AppConsts.quraanTabImage,
 
